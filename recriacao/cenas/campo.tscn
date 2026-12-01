@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://arte/parallax_campo/middle-mountains.png" id="6_fundo_medio"]
 [ext_resource type="Texture2D" path="res://arte/parallax_campo/near-trees.png" id="7_fundo_proximo"]
 [ext_resource type="Texture2D" path="res://arte/parallax_campo/sky.png" id="8_ceu"]
+[ext_resource type="PackedScene" path="res://cenas/portal.tscn" id="9_portal"]
 
 [node name="Campo" type="Node2D"]
 
@@ -53,6 +54,11 @@ collision_enabled = false
 
 [node name="Jogador" parent="." instance=ExtResource("2_jogador")]
 position = Vector2(48, 176)
+
+[node name="PortalParaInverno" parent="." instance=ExtResource("9_portal")]
+position = Vector2(965, 176)
+destino = "res://cenas/inverno.tscn"
+rotulo_destino = "INVERNO"
 
 [node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("alvo")]
 process_callback = 0

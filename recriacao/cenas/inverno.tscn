@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://cenas/jogador.tscn" id="3_jogador"]
 [ext_resource type="Script" path="res://scripts/camera_seguidora.gd" id="4_camera"]
 [ext_resource type="Script" path="res://scripts/revelar_camara.gd" id="5_revelar_camara"]
+[ext_resource type="Texture2D" path="res://arte/inverno/gema_azul.png" id="6_gema"]
+[ext_resource type="PackedScene" path="res://cenas/portal.tscn" id="7_portal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_camara"]
 size = Vector2(54, 32)
@@ -45,19 +47,20 @@ tile_map_data = PackedByteArray("AAA5APL/AAADAAIAAAA6APL/AAAEAAIAAAA7APL/AAAEAAI
 tile_set = ExtResource("1_terreno")
 collision_enabled = false
 
-[node name="PistaDaCamara" type="Polygon2D" parent="."]
+[node name="PistaDaCamara" type="Sprite2D" parent="."]
 position = Vector2(886, -201)
-color = Color(0.14, 0.45, 0.68, 1)
-polygon = PackedVector2Array(0, -7, 4, -2, 2, 3, -2, 3, -4, -2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_gema")
 
-[node name="CristalDaCamara" type="Polygon2D" parent="."]
-position = Vector2(966, -197)
-color = Color(0.34, 0.69, 0.91, 1)
-polygon = PackedVector2Array(-9, 5, -11, -3, -7, -8, -4, -4, -2, -13, 2, -17, 6, -10, 5, -3, 10, -6, 13, -2, 10, 5)
+[node name="CristalDaCamara" type="Sprite2D" parent="."]
+position = Vector2(966, -201)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_gema")
 
-[node name="Reflexo" type="Polygon2D" parent="CristalDaCamara"]
-color = Color(0.77, 0.91, 1, 1)
-polygon = PackedVector2Array(-2, -13, 2, -17, 2, -8, 0, 3, -3, 3)
+[node name="PortalParaCampo" parent="." instance=ExtResource("7_portal")]
+position = Vector2(981, -192)
+destino = "res://cenas/campo.tscn"
+rotulo_destino = "CAMPO"
 
 [node name="RevelarCamara" type="Area2D" parent="." node_paths=PackedStringArray("parede_falsa")]
 position = Vector2(965, -208)

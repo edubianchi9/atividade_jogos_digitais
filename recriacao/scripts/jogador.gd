@@ -12,7 +12,7 @@ var ponto_inicial: Vector2
 var pulos_restantes := MAX_PULOS
 var agachado := false
 
-@onready var visual: Node2D = $Visual
+@onready var visual: AnimatedSprite2D = $Visual
 @onready var colisao: CollisionShape2D = $Colisao
 @onready var forma: RectangleShape2D = colisao.shape as RectangleShape2D
 @onready var altura_em_pe: float = forma.size.y
@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	var direcao := 0.0 if agachado else Input.get_axis("esquerda", "direita")
 	velocity.x = direcao * velocidade
 	if direcao != 0.0:
-		visual.scale.x = signf(direcao)
+		visual.flip_h = direcao < 0.0
 
 	velocity.y += gravidade * delta
 	if not agachado and Input.is_action_just_pressed("pular") and pulos_restantes > 0:
@@ -59,4 +59,4 @@ func definir_agachado(novo_estado: bool) -> void:
 	var altura := ALTURA_AGACHADO if agachado else altura_em_pe
 	forma.size.y = altura
 	colisao.position.y = -altura * 0.5
-	visual.scale.y = altura / altura_em_pe
+	visual.play(&"agachado" if agachado else &"parado")
