@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/revelar_camara.gd" id="5_revelar_camara"]
 [ext_resource type="Texture2D" path="res://arte/inverno/gema_azul.png" id="6_gema"]
 [ext_resource type="PackedScene" path="res://cenas/portal.tscn" id="7_portal"]
+[ext_resource type="TileSet" path="res://tilesets/parede_falsa_inverno.tres" id="8_parede_falsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_camara"]
 size = Vector2(54, 32)
@@ -44,7 +45,7 @@ collision_enabled = false
 [node name="ParedeFalsa" type="TileMapLayer" parent="."]
 z_index = 2
 tile_map_data = PackedByteArray("AAA5APL/AAADAAIAAAA6APL/AAAEAAIAAAA7APL/AAAEAAIAAAA8APL/AAAEAAIAAAA9APL/AAAEAAIAAAA5APP/AAADAAIAAAA6APP/AAAEAAIAAAA7APP/AAAEAAIAAAA8APP/AAAEAAIAAAA9APP/AAAEAAIAAAA=")
-tile_set = ExtResource("1_terreno")
+tile_set = ExtResource("8_parede_falsa")
 collision_enabled = false
 
 [node name="PistaDaCamara" type="Sprite2D" parent="."]

@@ -1,0 +1,74 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tilesets/terreno_campo.tres" id="1_terreno"]
+[ext_resource type="PackedScene" path="res://cenas/jogador_arena.tscn" id="2_jogador"]
+[ext_resource type="Script" path="res://scripts/camera_seguidora.gd" id="3_camera"]
+[ext_resource type="Texture2D" path="res://arte/arena/espinhos.png" id="4_espinhos"]
+[ext_resource type="Script" path="res://scripts/espinhos.gd" id="5_dano"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_espinhos"]
+size = Vector2(36, 9)
+
+[node name="Arena" type="Node2D"]
+
+[node name="Fundo" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="Ceu" type="ColorRect" parent="Fundo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.31, 0.36, 0.45, 1)
+
+[node name="Terreno" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAPABEAAAAAAAEAAAAPABEAAAAAAAIAAAAPABEAAAAAAAMAAAAPABEAAAAAAAQAAAAPABEAAAAAAAUAAAAPABEAAAAAAAYAAAAPABEAAAAAAAcAAAAPABEAAAAAAAgAAAAPABEAAAAAAAkAAAAPABEAAAAAAAoAAAAPABEAAAAAAAsAAAAPABEAAAAAAAwAAAAPABEAAAABAAsAAAAGAA8AAAABAAwAAAAGABAAAAACAAsAAAAGAA8AAAACAAwAAAAGABAAAAADAAsAAAAPAA8AAAADAAwAAAAGABAAAAAEAAsAAAAGAA8AAAAEAAwAAAAGABAAAAAFAAsAAAAGAA8AAAAFAAwAAAAGABAAAAAGAAsAAAAPAA8AAAAGAAwAAAAGABAAAAAHAAsAAAAGAA8AAAAHAAwAAAAGABAAAAAIAAsAAAAGAA8AAAAIAAwAAAAGABAAAAAJAAsAAAAPAA8AAAAJAAwAAAAGABAAAAAKAAsAAAAGAA8AAAAKAAwAAAAGABAAAAALAAsAAAAGAA8AAAALAAwAAAAGABAAAAAMAAsAAAAPAA8AAAAMAAwAAAAGABAAAAANAAsAAAAGAA8AAAANAAwAAAAGABAAAAAOAAsAAAAGAA8AAAAOAAwAAAAGABAAAAAPAAsAAAAPAA8AAAAPAAwAAAAGABAAAAAQAAsAAAAGAA8AAAAQAAwAAAAGABAAAAARAAsAAAAGAA8AAAARAAwAAAAGABAAAAASAAsAAAAPAA8AAAASAAwAAAAGABAAAAATAAsAAAAGAA8AAAATAAwAAAAGABAAAAAUAAsAAAAGAA8AAAAUAAwAAAAGABAAAAAVAAsAAAAPAA8AAAAVAAwAAAAGABAAAAAWAAsAAAAGAA8AAAAWAAwAAAAGABAAAAAXAAsAAAAGAA8AAAAXAAwAAAAGABAAAAAYAAsAAAAPAA8AAAAYAAwAAAAGABAAAAAZAAsAAAAGAA8AAAAZAAwAAAAGABAAAAAaAAsAAAAGAA8AAAAaAAwAAAAGABAAAAAbAAsAAAAPAA8AAAAbAAwAAAAGABAAAAAcAAsAAAAGAA8AAAAcAAwAAAAGABAAAAAdAAsAAAAGAA8AAAAdAAwAAAAGABAAAAAeAAsAAAAPAA8AAAAeAAwAAAAGABAAAAAfAAsAAAAGAA8AAAAfAAwAAAAGABAAAAAgAAsAAAAGAA8AAAAgAAwAAAAGABAAAAAhAAsAAAAPAA8AAAAhAAwAAAAGABAAAAAiAAsAAAAGAA8AAAAiAAwAAAAGABAAAAAjAAsAAAAGAA8AAAAjAAwAAAAGABAAAAAkAAsAAAAPAA8AAAAkAAwAAAAGABAAAAAlAAsAAAAGAA8AAAAlAAwAAAAGABAAAAAmAAsAAAAGAA8AAAAmAAwAAAAGABAAAAAnAAsAAAAPAA8AAAAnAAwAAAAGABAAAAAoAAsAAAAGAA8AAAAoAAwAAAAGABAAAAApAAsAAAAGAA8AAAApAAwAAAAGABAAAAAqAAsAAAAPAA8AAAAqAAwAAAAGABAAAAArAAsAAAAGAA8AAAArAAwAAAAGABAAAAAsAAsAAAAGAA8AAAAsAAwAAAAGABAAAAAtAAsAAAAPAA8AAAAtAAwAAAAGABAAAAAuAAsAAAAGAA8AAAAuAAwAAAAGABAAAAAvAAsAAAAGAA8AAAAvAAwAAAAGABAAAAAwAAsAAAAPAA8AAAAwAAwAAAAGABAAAAAxAAsAAAAGAA8AAAAxAAwAAAAGABAAAAAyAAsAAAAGAA8AAAAyAAwAAAAGABAAAAAzAAsAAAAPAA8AAAAzAAwAAAAGABAAAAA0AAsAAAAGAA8AAAA0AAwAAAAGABAAAAA1AAsAAAAGAA8AAAA1AAwAAAAGABAAAAA2AAsAAAAPAA8AAAA2AAwAAAAGABAAAAA3AAsAAAAGAA8AAAA3AAwAAAAGABAAAAA4AAsAAAAGAA8AAAA4AAwAAAAGABAAAAA5AAsAAAAPAA8AAAA5AAwAAAAGABAAAAA6AAsAAAAGAA8AAAA6AAwAAAAGABAAAAA7AAsAAAAGAA8AAAA7AAwAAAAGABAAAAA8AAsAAAAPAA8AAAA8AAwAAAAGABAAAAA9AAsAAAAGAA8AAAA9AAwAAAAGABAAAAA+AAAAAAAPABEAAAA+AAEAAAAPABEAAAA+AAIAAAAPABEAAAA+AAMAAAAPABEAAAA+AAQAAAAPABEAAAA+AAUAAAAPABEAAAA+AAYAAAAPABEAAAA+AAcAAAAPABEAAAA+AAgAAAAPABEAAAA+AAkAAAAPABEAAAA+AAoAAAAPABEAAAA+AAsAAAAPABEAAAA+AAwAAAAPABEAAAA=")
+tile_set = ExtResource("1_terreno")
+
+[node name="Jogador" parent="." instance=ExtResource("2_jogador")]
+position = Vector2(64, 176)
+
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("alvo")]
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1008
+limit_bottom = 208
+script = ExtResource("3_camera")
+alvo = NodePath("../Jogador")
+
+[node name="Espinhos" type="Area2D" parent="."]
+position = Vector2(328, 176)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("5_dano")
+
+[node name="VisualEsquerdo" type="Sprite2D" parent="Espinhos"]
+position = Vector2(-9, -9)
+texture = ExtResource("4_espinhos")
+
+[node name="VisualDireito" type="Sprite2D" parent="Espinhos"]
+position = Vector2(9, -9)
+texture = ExtResource("4_espinhos")
+
+[node name="Colisao" type="CollisionShape2D" parent="Espinhos"]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_espinhos")
+
+[node name="Aviso" type="Label" parent="Espinhos"]
+offset_left = -36.0
+offset_top = -30.0
+offset_right = 36.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.69, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.24, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+text = "ESPINHOS"
+
+[connection signal="body_entered" from="Espinhos" to="Espinhos" method="_ao_entrar"]

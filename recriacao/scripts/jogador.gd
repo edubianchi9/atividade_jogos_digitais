@@ -29,11 +29,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if global_position.y > limite_queda or Input.is_action_just_pressed("reiniciar"):
-		global_position = ponto_inicial
-		velocity = Vector2.ZERO
-		pulos_restantes = MAX_PULOS
-		go_to_parado()
+	if deve_reiniciar():
+		reiniciar()
 		return
 
 	if is_on_floor():
@@ -58,6 +55,17 @@ func _physics_process(delta: float) -> void:
 		visual.flip_h = direcao < 0.0
 
 	move_and_slide()
+
+
+func deve_reiniciar() -> bool:
+	return global_position.y > limite_queda or Input.is_action_just_pressed("reiniciar")
+
+
+func reiniciar() -> void:
+	global_position = ponto_inicial
+	velocity = Vector2.ZERO
+	pulos_restantes = MAX_PULOS
+	go_to_parado()
 
 
 func go_to_parado() -> void:
