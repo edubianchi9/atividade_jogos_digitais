@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+enum Estado { PARADO, ANDANDO, PULANDO, AGACHADO }
+
 const MAX_PULOS := 2
 const ALTURA_AGACHADO := 8.0
 
@@ -10,9 +12,10 @@ const ALTURA_AGACHADO := 8.0
 
 var ponto_inicial: Vector2
 var pulos_restantes := MAX_PULOS
-var agachado := false
+var estado: Estado
 
 @onready var visual: AnimatedSprite2D = $Visual
+@onready var rotulo_estado: Label = $Interface/Estado
 @onready var colisao: CollisionShape2D = $Colisao
 @onready var forma: RectangleShape2D = colisao.shape as RectangleShape2D
 @onready var altura_em_pe: float = forma.size.y
@@ -20,6 +23,9 @@ var agachado := false
 
 func _ready() -> void:
 	ponto_inicial = global_position
+	visual.animation_changed.connect(atualizar_rotulo_estado)
+	go_to_parado()
+	atualizar_rotulo_estado()
 
 
 func _physics_process(delta: float) -> void:
@@ -27,36 +33,123 @@ func _physics_process(delta: float) -> void:
 		global_position = ponto_inicial
 		velocity = Vector2.ZERO
 		pulos_restantes = MAX_PULOS
-		definir_agachado(false)
+		go_to_parado()
 		return
 
 	if is_on_floor():
 		pulos_restantes = MAX_PULOS
 
-	var quer_agachar := Input.is_action_pressed("agachar")
-	if not agachado and quer_agachar and is_on_floor():
-		definir_agachado(true)
-	elif agachado and not quer_agachar:
-		var deslocamento := Vector2.UP * (altura_em_pe - ALTURA_AGACHADO)
-		if not test_move(global_transform, deslocamento):
-			definir_agachado(false)
+	velocity.y += gravidade * delta
+	var direcao := Input.get_axis("esquerda", "direita")
+	match estado:
+		Estado.PARADO:
+			parado_state(direcao)
+		Estado.ANDANDO:
+			andando_state(direcao)
+		Estado.PULANDO:
+			pulando_state(direcao)
+		Estado.AGACHADO:
+			agachado_state(direcao)
 
-	var direcao := 0.0 if agachado else Input.get_axis("esquerda", "direita")
+	if estado == Estado.AGACHADO:
+		direcao = 0.0
 	velocity.x = direcao * velocidade
 	if direcao != 0.0:
 		visual.flip_h = direcao < 0.0
 
-	velocity.y += gravidade * delta
-	if not agachado and Input.is_action_just_pressed("pular") and pulos_restantes > 0:
-		velocity.y = -impulso_pulo
-		pulos_restantes -= 1
-
 	move_and_slide()
 
 
-func definir_agachado(novo_estado: bool) -> void:
-	agachado = novo_estado
-	var altura := ALTURA_AGACHADO if agachado else altura_em_pe
+func go_to_parado() -> void:
+	estado = Estado.PARADO
+	ajustar_altura(altura_em_pe)
+	visual.play(&"parado")
+
+
+func parado_state(direcao: float) -> void:
+	if not is_on_floor():
+		go_to_pulando(false)
+		pulando_state(direcao)
+		return
+	if Input.is_action_pressed("agachar"):
+		go_to_agachado()
+		return
+	if Input.is_action_just_pressed("pular"):
+		go_to_pulando(true)
+		return
+	if direcao != 0.0:
+		go_to_andando()
+		return
+
+
+func go_to_andando() -> void:
+	estado = Estado.ANDANDO
+	visual.play(&"andando")
+
+
+func andando_state(direcao: float) -> void:
+	if not is_on_floor():
+		go_to_pulando(false)
+		pulando_state(direcao)
+		return
+	if direcao == 0.0 or Input.is_action_pressed("agachar"):
+		go_to_parado()
+		parado_state(direcao)
+		return
+	if Input.is_action_just_pressed("pular"):
+		go_to_pulando(true)
+		return
+
+
+func go_to_pulando(com_impulso: bool) -> void:
+	estado = Estado.PULANDO
+	if com_impulso:
+		aplicar_pulo()
+	atualizar_pose_no_ar()
+
+
+func pulando_state(direcao: float) -> void:
+	if is_on_floor():
+		go_to_parado()
+		parado_state(direcao)
+		return
+	if Input.is_action_just_pressed("pular") and pulos_restantes > 0:
+		aplicar_pulo()
+	atualizar_pose_no_ar()
+
+
+func go_to_agachado() -> void:
+	estado = Estado.AGACHADO
+	ajustar_altura(ALTURA_AGACHADO)
+	visual.play(&"agachado")
+
+
+func agachado_state(direcao: float) -> void:
+	if Input.is_action_pressed("agachar"):
+		return
+
+	var deslocamento := Vector2.UP * (altura_em_pe - ALTURA_AGACHADO)
+	if not test_move(global_transform, deslocamento):
+		go_to_parado()
+		parado_state(direcao)
+		return
+
+
+func aplicar_pulo() -> void:
+	velocity.y = -impulso_pulo
+	pulos_restantes -= 1
+
+
+func atualizar_pose_no_ar() -> void:
+	var pose := &"pulando" if velocity.y < 0.0 else &"caindo"
+	if visual.animation != pose:
+		visual.play(pose)
+
+
+func atualizar_rotulo_estado() -> void:
+	rotulo_estado.text = "Estado: %s" % String(visual.animation).capitalize()
+
+
+func ajustar_altura(altura: float) -> void:
 	forma.size.y = altura
 	colisao.position.y = -altura * 0.5
-	visual.play(&"agachado" if agachado else &"parado")

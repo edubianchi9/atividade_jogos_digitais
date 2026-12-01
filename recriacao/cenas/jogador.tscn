@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/jogador.gd" id="1_jogador"]
 [ext_resource type="Texture2D" path="res://arte/jogador/idle.png" id="2_parado"]
 [ext_resource type="Texture2D" path="res://arte/jogador/ducking.png" id="3_agachado"]
+[ext_resource type="Texture2D" path="res://arte/jogador/running.png" id="4_andando"]
+[ext_resource type="Texture2D" path="res://arte/jogador/jumping.png" id="5_pulando"]
+[ext_resource type="Texture2D" path="res://arte/jogador/falling.png" id="6_caindo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jogador"]
 resource_local_to_scene = true
@@ -27,6 +30,38 @@ region = Rect2(96, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_parado_4"]
 atlas = ExtResource("2_parado")
 region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_0"]
+atlas = ExtResource("4_andando")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_1"]
+atlas = ExtResource("4_andando")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_2"]
+atlas = ExtResource("4_andando")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_3"]
+atlas = ExtResource("4_andando")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_4"]
+atlas = ExtResource("4_andando")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_andando_5"]
+atlas = ExtResource("4_andando")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caindo_0"]
+atlas = ExtResource("6_caindo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caindo_1"]
+atlas = ExtResource("6_caindo")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jogador"]
 animations = [{
@@ -57,6 +92,48 @@ animations = [{
 "loop": false,
 "name": &"agachado",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_andando_5")
+}],
+"loop": true,
+"name": &"andando",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pulando")
+}],
+"loop": false,
+"name": &"pulando",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caindo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caindo_1")
+}],
+"loop": true,
+"name": &"caindo",
+"speed": 5.0
 }]
 
 [node name="Jogador" type="CharacterBody2D"]
@@ -74,3 +151,17 @@ sprite_frames = SubResource("SpriteFrames_jogador")
 animation = &"parado"
 autoplay = "parado"
 offset = Vector2(0, -16)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Estado" type="Label" parent="Interface"]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 122.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.91, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.24, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Estado: Parado"
