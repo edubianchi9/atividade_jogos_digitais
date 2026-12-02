@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8l6fvay8l0re"
-path="res://.godot/imported/hurt.png-f32256e3dde8081223f9dfa82bb04b91.ctex"
+uid="uid://bav6m24ty2pp0"
+path="res://.godot/imported/death.png-aa4b5aa60abcb534147d6a959f6e994c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/jogador/hurt.png"
-dest_files=["res://.godot/imported/hurt.png-f32256e3dde8081223f9dfa82bb04b91.ctex"]
+source_file="res://arte/arena/zumbi_lento/death.png"
+dest_files=["res://.godot/imported/death.png-aa4b5aa60abcb534147d6a959f6e994c.ctex"]
 
 [params]
 

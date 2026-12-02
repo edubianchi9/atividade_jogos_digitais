@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/zumbi.gd" id="1_zumbi"]
+[ext_resource type="SpriteFrames" path="res://arte/arena/zumbi_lento/animacoes.tres" id="2_animacoes"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_zumbi"]
+radius = 5.5
+height = 19.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ataque"]
+size = Vector2(16, 19)
+
+[node name="Zumbi" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_zumbi")
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9.5)
+shape = SubResource("CapsuleShape2D_zumbi")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.32, 0.32)
+sprite_frames = ExtResource("2_animacoes")
+animation = &"parado"
+offset = Vector2(0, -31.5)
+flip_h = true
+
+[node name="AreaAtaque" type="Area2D" parent="."]
+position = Vector2(-9, -9.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="AreaAtaque"]
+shape = SubResource("RectangleShape2D_ataque")
+
+[connection signal="frame_changed" from="Visual" to="." method="_ao_mudar_quadro"]
+[connection signal="animation_finished" from="Visual" to="." method="_ao_terminar_animacao"]

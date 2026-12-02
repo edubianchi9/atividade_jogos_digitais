@@ -1,0 +1,287 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/arena/zumbi_lento/idle.png" id="parado"]
+[ext_resource type="Texture2D" path="res://arte/arena/zumbi_lento/walk.png" id="perseguindo"]
+[ext_resource type="Texture2D" path="res://arte/arena/zumbi_lento/attack.png" id="atacando"]
+[ext_resource type="Texture2D" path="res://arte/arena/zumbi_lento/hurt.png" id="ferido"]
+[ext_resource type="Texture2D" path="res://arte/arena/zumbi_lento/death.png" id="derrotado"]
+
+[sub_resource type="AtlasTexture" id="parado_0"]
+atlas = ExtResource("parado")
+region = Rect2(0, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_1"]
+atlas = ExtResource("parado")
+region = Rect2(70, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_2"]
+atlas = ExtResource("parado")
+region = Rect2(140, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_3"]
+atlas = ExtResource("parado")
+region = Rect2(210, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_4"]
+atlas = ExtResource("parado")
+region = Rect2(280, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_5"]
+atlas = ExtResource("parado")
+region = Rect2(350, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_6"]
+atlas = ExtResource("parado")
+region = Rect2(420, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="parado_7"]
+atlas = ExtResource("parado")
+region = Rect2(490, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_0"]
+atlas = ExtResource("perseguindo")
+region = Rect2(0, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_1"]
+atlas = ExtResource("perseguindo")
+region = Rect2(70, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_2"]
+atlas = ExtResource("perseguindo")
+region = Rect2(140, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_3"]
+atlas = ExtResource("perseguindo")
+region = Rect2(210, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_4"]
+atlas = ExtResource("perseguindo")
+region = Rect2(280, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_5"]
+atlas = ExtResource("perseguindo")
+region = Rect2(350, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_6"]
+atlas = ExtResource("perseguindo")
+region = Rect2(420, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="perseguindo_7"]
+atlas = ExtResource("perseguindo")
+region = Rect2(490, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_0"]
+atlas = ExtResource("atacando")
+region = Rect2(0, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_1"]
+atlas = ExtResource("atacando")
+region = Rect2(70, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_2"]
+atlas = ExtResource("atacando")
+region = Rect2(140, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_3"]
+atlas = ExtResource("atacando")
+region = Rect2(210, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_4"]
+atlas = ExtResource("atacando")
+region = Rect2(280, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="atacando_5"]
+atlas = ExtResource("atacando")
+region = Rect2(350, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_0"]
+atlas = ExtResource("ferido")
+region = Rect2(0, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_1"]
+atlas = ExtResource("ferido")
+region = Rect2(70, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_2"]
+atlas = ExtResource("ferido")
+region = Rect2(140, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_3"]
+atlas = ExtResource("ferido")
+region = Rect2(210, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_4"]
+atlas = ExtResource("ferido")
+region = Rect2(280, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_5"]
+atlas = ExtResource("ferido")
+region = Rect2(350, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="ferido_6"]
+atlas = ExtResource("ferido")
+region = Rect2(420, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_0"]
+atlas = ExtResource("derrotado")
+region = Rect2(0, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_1"]
+atlas = ExtResource("derrotado")
+region = Rect2(70, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_2"]
+atlas = ExtResource("derrotado")
+region = Rect2(140, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_3"]
+atlas = ExtResource("derrotado")
+region = Rect2(210, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_4"]
+atlas = ExtResource("derrotado")
+region = Rect2(280, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_5"]
+atlas = ExtResource("derrotado")
+region = Rect2(350, 0, 70, 67)
+
+[sub_resource type="AtlasTexture" id="derrotado_6"]
+atlas = ExtResource("derrotado")
+region = Rect2(420, 0, 70, 67)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ferido_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("ferido_6")
+}],
+"loop": false,
+"name": &"ferido",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("derrotado_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("derrotado_6")
+}],
+"loop": false,
+"name": &"derrotado",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("parado_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("parado_7")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("perseguindo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("perseguindo_7")
+}],
+"loop": true,
+"name": &"perseguindo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("atacando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("atacando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("atacando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("atacando_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("atacando_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("atacando_5")
+}],
+"loop": false,
+"name": &"atacando",
+"speed": 10.0
+}]

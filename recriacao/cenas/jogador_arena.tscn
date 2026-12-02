@@ -2,9 +2,28 @@
 
 [ext_resource type="PackedScene" path="res://cenas/jogador.tscn" id="1_jogador"]
 [ext_resource type="Script" path="res://scripts/jogador_arena.gd" id="2_combate"]
+[ext_resource type="SpriteFrames" path="res://arte/arena/sobrevivente/animacoes.tres" id="3_animacoes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_golpe"]
+size = Vector2(22, 18)
 
 [node name="JogadorArena" instance=ExtResource("1_jogador")]
 script = ExtResource("2_combate")
+
+[node name="Visual" parent="." index="1"]
+scale = Vector2(0.27, 0.27)
+sprite_frames = ExtResource("3_animacoes")
+animation = &"parado"
+offset = Vector2(0, -29)
+
+[node name="AreaGolpe" type="Area2D" parent="."]
+position = Vector2(14, -9)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="AreaGolpe"]
+shape = SubResource("RectangleShape2D_golpe")
 
 [node name="InterfaceCombate" type="CanvasLayer" parent="."]
 layer = 2
