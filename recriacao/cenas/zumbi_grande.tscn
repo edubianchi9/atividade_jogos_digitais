@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/zumbi.tscn" id="1_zumbi"]
+[ext_resource type="SpriteFrames" path="res://arte/arena/zumbi_grande/animacoes.tres" id="2_animacoes"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_grande"]
+radius = 8.0
+height = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_golpe_grande"]
+size = Vector2(22, 24)
+
+[node name="ZumbiGrande" instance=ExtResource("1_zumbi")]
+velocidade = 33.0
+alcance_visao = 112.0
+alcance_ataque = 22.0
+intervalo_ataques = 1.05
+dano = 2
+vida_maxima = 8
+
+[node name="Colisao" parent="." index="0"]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_grande")
+
+[node name="Visual" parent="." index="1"]
+scale = Vector2(0.39, 0.39)
+sprite_frames = ExtResource("2_animacoes")
+offset = Vector2(0, -31)
+
+[node name="AreaAtaque" parent="." index="2"]
+position = Vector2(-13, -12)
+
+[node name="Colisao" parent="AreaAtaque" index="0"]
+shape = SubResource("RectangleShape2D_golpe_grande")

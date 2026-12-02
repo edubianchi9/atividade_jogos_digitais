@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/zumbi.tscn" id="1_zumbi"]
+[ext_resource type="SpriteFrames" path="res://arte/arena/zumbi_rapido/animacoes.tres" id="2_animacoes"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rapido"]
+radius = 6.5
+height = 18.0
+
+[node name="ZumbiRapido" instance=ExtResource("1_zumbi")]
+velocidade = 105.0
+alcance_visao = 130.0
+alcance_ataque = 17.0
+intervalo_ataques = 0.35
+vida_maxima = 2
+
+[node name="Colisao" parent="." index="0"]
+position = Vector2(0, -9)
+shape = SubResource("CapsuleShape2D_rapido")
+
+[node name="Visual" parent="." index="1"]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("2_animacoes")
+offset = Vector2(0, -30.5)

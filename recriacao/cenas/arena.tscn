@@ -6,11 +6,23 @@
 [ext_resource type="Texture2D" path="res://arte/arena/espinhos.png" id="4_espinhos"]
 [ext_resource type="Script" path="res://scripts/espinhos.gd" id="5_dano"]
 [ext_resource type="PackedScene" path="res://cenas/zumbi.tscn" id="6_zumbi"]
+[ext_resource type="PackedScene" path="res://cenas/zumbi_rapido.tscn" id="7_zumbi_rapido"]
+[ext_resource type="PackedScene" path="res://cenas/zumbi_grande.tscn" id="8_zumbi_grande"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="9_arena"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_espinhos"]
 size = Vector2(36, 9)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_resultado"]
+bg_color = Color(0.1, 0.13, 0.2, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.64, 0.72, 0.84, 1)
+
 [node name="Arena" type="Node2D"]
+script = ExtResource("9_arena")
 
 [node name="Fundo" type="CanvasLayer" parent="."]
 layer = -100
@@ -76,5 +88,56 @@ text = "ESPINHOS"
 position = Vector2(552, 176)
 alvo = NodePath("../Jogador")
 
-[connection signal="reiniciou" from="Jogador" to="ZumbiLento" method="reiniciar"]
+[node name="ZumbiRapido" parent="." node_paths=PackedStringArray("alvo") instance=ExtResource("7_zumbi_rapido")]
+position = Vector2(744, 176)
+alvo = NodePath("../Jogador")
+
+[node name="ZumbiGrande" parent="." node_paths=PackedStringArray("alvo") instance=ExtResource("8_zumbi_grande")]
+position = Vector2(939, 176)
+alvo = NodePath("../Jogador")
+
+[node name="InterfaceArena" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Zumbis" type="Label" parent="InterfaceArena"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.24, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Zumbis: 3/3"
+
+[node name="Resultado" type="Panel" parent="InterfaceArena"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -28.0
+offset_right = 101.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_resultado")
+
+[node name="Mensagem" type="Label" parent="InterfaceArena/Resultado"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="Espinhos" to="Espinhos" method="_ao_entrar"]

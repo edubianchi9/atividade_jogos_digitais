@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal derrotado
+
 enum Estado { PARADO, PERSEGUINDO, ATACANDO, FERIDO, DERROTADO }
 
 const JogadorArena = preload("res://scripts/jogador_arena.gd")
@@ -104,6 +106,7 @@ func _ao_terminar_animacao() -> void:
 			go_to_parado()
 		Estado.DERROTADO:
 			hide()
+			derrotado.emit()
 
 
 func levar_dano(quantidade: int) -> void:

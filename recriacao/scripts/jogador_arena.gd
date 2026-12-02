@@ -1,8 +1,9 @@
 extends "res://scripts/jogador.gd"
 
 signal reiniciou
+signal derrotado
 
-enum EstadoCombate { ATIVO, ATACANDO, FERIDO, DERROTADO }
+enum EstadoCombate { ATIVO, ATACANDO, FERIDO, DERROTADO, CONCLUIDO }
 
 const TEMPO_FERIDO := 0.35
 const QUADRO_DO_GOLPE := 6
@@ -16,6 +17,7 @@ var tempo_ferido := 0.0
 var escala_vertical_em_pe: float
 
 @onready var rotulo_vida: Label = $InterfaceCombate/Vida
+@onready var barra_vida: ProgressBar = $InterfaceCombate/BarraVida
 @onready var area_golpe: Area2D = $AreaGolpe
 @onready var distancia_da_area: float = absf(area_golpe.position.x)
 
@@ -52,7 +54,7 @@ func _physics_process(delta: float) -> void:
 
 
 func levar_dano(quantidade: int) -> void:
-	if quantidade <= 0 or estado_combate == EstadoCombate.FERIDO or estado_combate == EstadoCombate.DERROTADO:
+	if quantidade <= 0 or estado_combate not in [EstadoCombate.ATIVO, EstadoCombate.ATACANDO]:
 		return
 
 	vida = maxi(vida - quantidade, 0)
@@ -65,6 +67,8 @@ func levar_dano(quantidade: int) -> void:
 		tempo_ferido = TEMPO_FERIDO
 		visual.play(&"ferido")
 	atualizar_vida()
+	if vida == 0:
+		derrotado.emit()
 
 
 func go_to_atacando() -> void:
@@ -100,6 +104,12 @@ func voltar_ao_controle() -> void:
 		go_to_pulando(false)
 
 
+func encerrar_com_vitoria() -> void:
+	estado_combate = EstadoCombate.CONCLUIDO
+	velocity.x = 0.0
+	go_to_parado()
+
+
 func reiniciar() -> void:
 	vida = vida_maxima
 	estado_combate = EstadoCombate.ATIVO
@@ -115,5 +125,5 @@ func atualizar_escala_da_pose() -> void:
 
 func atualizar_vida() -> void:
 	rotulo_vida.text = "Vida: %d/%d" % [vida, vida_maxima]
-	if vida == 0:
-		rotulo_vida.text += "\nR: reiniciar"
+	barra_vida.max_value = vida_maxima
+	barra_vida.value = vida
